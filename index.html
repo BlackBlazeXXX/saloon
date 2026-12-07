@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kesh Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--accent:#A3245F;--ink:#241A2B;--muted:#5E5266;--bg:#F3EFF4;--plum:#2A1630;--gold:#F0B84A;--line:#D9D0DE}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.78}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,.display{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;letter-spacing:-0.02em}
+h1,h2{margin:0;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(20px,4vw)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.btn{display:inline-block;padding:16px 28px;border-radius:999px;font-size:16px;font-weight:700;border:0;font-family:inherit;cursor:pointer}
+.btn-fill{background:var(--accent);color:#fff}
+.btn-line{border:2px solid var(--ink)}
+
+/* nav */
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
+.logo{font-size:26px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:15px;font-weight:500}
+.links a{padding:12px 0}
+.links a.pill{padding:13px 22px;background:var(--accent);color:#fff;border-radius:999px;font-weight:700}
+
+/* hero */
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;gap:48px;padding-top:48px;padding-bottom:72px}
+.hero-text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px;padding-bottom:8px}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-0.03em}
+.hero p{margin:0;font-size:19px;line-height:1.6;color:var(--muted);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;padding-top:8px}
+.arches{flex:1 1 360px;min-width:0;display:flex;align-items:flex-end;gap:14px}
+.arch{flex:1 1 0;min-width:0;border-radius:999px 999px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:28px}
+.arch span{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg)}
+
+/* sections */
+.sec{padding:88px 0}
+.sec h2{font-size:clamp(32px,4.4vw,48px);line-height:1.05}
+.services{background:#fff}
+.services .wrap,.promise .wrap{display:flex;flex-direction:column;gap:48px}
+.head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px}
+.head-row p{margin:0;max-width:420px;font-size:16px;line-height:1.6;color:var(--muted)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));column-gap:64px}
+.item{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding:24px 0;border-top:1px solid var(--line)}
+.item .txt{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.item .name{font-size:22px}
+.item .note{font-size:15px;line-height:1.55;color:var(--muted)}
+.item .price{font-size:16px;font-weight:700;color:var(--muted);white-space:nowrap}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.card{border-radius:24px;padding:36px 32px;display:flex;flex-direction:column;gap:14px}
+.card .display{font-size:26px}
+.card div:last-child{font-size:16px;line-height:1.6}
+
+/* booking */
+.book{background:var(--plum)}
+.book .wrap{display:flex;flex-wrap:wrap;gap:56px}
+.book-text{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.book-text .eyebrow{color:var(--gold)}
+.book-text h2{color:var(--bg)}
+.book-text p{margin:0;font-size:17px;line-height:1.6;color:#D9CCDF;max-width:440px}
+form{flex:1 1 420px;min-width:0;background:var(--bg);border-radius:28px;padding:36px 32px;display:flex;flex-direction:column;gap:20px}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.field{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:8px}
+label{font-size:14px;font-weight:700}
+input,select{width:100%;padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid #B9AEC0;border-radius:12px}
+form button{min-height:52px}
+
+/* visit */
+.visit .wrap{display:flex;flex-direction:column;gap:40px}
+.visit{padding-bottom:56px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px}
+.info div{display:flex;flex-direction:column;gap:8px;border-top:2px solid var(--ink);padding-top:20px}
+.info p{margin:0;font-size:18px;line-height:1.55}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:48px;border-top:1px solid var(--line)}
+footer small{font-size:14px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:600px){
+  .arch:nth-child(1){height:260px!important}.arch:nth-child(2){height:320px!important}.arch:nth-child(3){height:210px!important}
+  .sec{padding:64px 0}
+  form{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="wrap">
+<a href="#top" class="display logo">Kesh Studio</a>
+<div class="links">
+<a href="#services">Services</a>
+<a href="#promise">Why Kesh</a>
+<a href="#visit">Visit</a>
+<a href="#book" class="pill">Book a seat</a>
+</div>
+</div>
+</nav>
+
+<header class="hero" id="top">
+<div class="wrap">
+<div class="hero-text">
+<div class="eyebrow">Hair · Skin · Bridal</div>
+<h1>Hair that feels like yours, only better.</h1>
+<p>An unhurried neighbourhood salon. Every visit starts with a conversation about your hair, your routine and what you want to see in the mirror.</p>
+<div class="cta">
+<a href="#book" class="btn btn-fill">Book an appointment</a>
+<a href="#services" class="btn btn-line">See the service menu</a>
+</div>
+</div>
+<div class="arches" aria-hidden="true">
+<div class="arch" style="height:420px;background:var(--plum);color:var(--bg)"><span>Cut</span></div>
+<div class="arch" style="height:520px;background:var(--accent);color:#fff"><span>Colour</span></div>
+<div class="arch" style="height:340px;background:var(--gold);color:var(--ink)"><span>Care</span></div>
+</div>
+</div>
+</header>
+
+<section class="sec services" id="services">
+<div class="wrap">
+<div class="head-row">
+<h2>Service menu</h2>
+<p>Prices depend on hair length and the stylist you choose. We confirm the exact amount before we begin.</p>
+</div>
+<div class="menu">
+<div class="item"><div class="txt"><div class="display name">Haircut &amp; Styling</div><div class="note">Wash, cut and blow-dry for women, men and children, with a style you can repeat at home.</div></div><div class="price">₹ [price]</div></div>
+<div class="item"><div class="txt"><div class="display name">Colour &amp; Highlights</div><div class="note">Global colour, root touch-ups, highlights and balayage, with a patch test beforehand.</div></div><div class="price">₹ [price]</div></div>
+<div class="item"><div class="txt"><div class="display name">Smoothening &amp; Keratin</div><div class="note">Frizz control and shine that lasts, matched to your hair length and history.</div></div><div class="price">₹ [price]</div></div>
+<div class="item"><div class="txt"><div class="display name">Hair Spa &amp; Treatments</div><div class="note">Deep conditioning, scalp care and repair treatments for dry, coloured or thinning hair.</div></div><div class="price">₹ [price]</div></div>
+<div class="item"><div class="txt"><div class="display name">Bridal &amp; Party Makeup</div><div class="note">Trial and event-day makeup with hair styling. Book at least two weeks ahead.</div></div><div class="price">₹ [price]</div></div>
+<div class="item"><div class="txt"><div class="display name">Facial &amp; Cleanup</div><div class="note">Cleanup, brightening and hydrating facials chosen for your skin type.</div></div><div class="price">₹ [price]</div></div>
+<div class="item"><div class="txt"><div class="display name">Manicure &amp; Pedicure</div><div class="note">Shaping, cuticle care, massage and polish, with a spa option for tired feet.</div></div><div class="price">₹ [price]</div></div>
+<div class="item"><div class="txt"><div class="display name">Threading &amp; Waxing</div><div class="note">Eyebrows, upper lip and full face threading, plus arms, legs and underarm waxing.</div></div><div class="price">₹ [price]</div></div>
+</div>
+</div>
+</section>
+
+<section class="sec promise" id="promise">
+<div class="wrap">
+<h2 style="max-width:720px">What you can expect when you sit down</h2>
+<div class="cards">
+<div class="card" style="background:var(--plum);color:var(--bg)"><div class="display">A real consultation</div><div style="color:#D9CCDF">Ten minutes before the first snip. We look at your hair type, your daily routine and what you did not like last time.</div></div>
+<div class="card" style="background:#fff"><div class="display">Products we can name</div><div style="color:var(--muted)">We tell you what goes on your hair and skin, and why. Ask to see the bottle at any time.</div></div>
+<div class="card" style="background:var(--gold)"><div class="display">Care after you leave</div><div style="color:#3A2A10">A short list of what to wash with, how often, and when to come back. Message us if something does not look right at home.</div></div>
+</div>
+</div>
+</section>
+
+<section class="sec book" id="book">
+<div class="wrap">
+<div class="book-text">
+<div class="eyebrow">Appointments</div>
+<h2>Pick a day and we will hold your seat</h2>
+<p>Send the request and we will call you to confirm the time and the stylist. Walk-ins are welcome when a chair is free.</p>
+</div>
+<form id="booking" onsubmit="return false">
+<div class="row">
+<div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" placeholder="Full name" autocomplete="name"></div>
+<div class="field"><label for="f-phone">Phone number</label><input id="f-phone" type="tel" placeholder="Mobile number" autocomplete="tel"></div>
+</div>
+<div class="field">
+<label for="f-service">Service</label>
+<select id="f-service">
+<option>Haircut &amp; Styling</option>
+<option>Colour &amp; Highlights</option>
+<option>Smoothening &amp; Keratin</option>
+<option>Hair Spa &amp; Treatments</option>
+<option>Bridal &amp; Party Makeup</option>
+<option>Facial &amp; Cleanup</option>
+<option>Manicure &amp; Pedicure</option>
+<option>Threading &amp; Waxing</option>
+</select>
+</div>
+<div class="row">
+<div class="field"><label for="f-date">Preferred date</label><input id="f-date" type="date"></div>
+<div class="field"><label for="f-time">Preferred time</label><select id="f-time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+</div>
+<button type="submit" class="btn btn-fill">Request appointment</button>
+</form>
+</div>
+</section>
+
+<section class="sec visit" id="visit">
+<div class="wrap">
+<h2>Come by</h2>
+<div class="info">
+<div><span class="eyebrow">Address</span><p>[Street address, City, PIN code]</p></div>
+<div><span class="eyebrow">Hours</span><p>[Days open]<br>[Opening time] to [Closing time]</p></div>
+<div><span class="eyebrow">Call or WhatsApp</span><p>[Phone number]</p></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="display" style="font-size:20px">Kesh Studio</div>
+<small>© 2026 Kesh Studio. All rights reserved.</small>
+</div>
+</footer>
+
+</body>
+</html>
